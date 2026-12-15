@@ -1,0 +1,17 @@
+# Copy the tables you need into ~/.codex/config.toml (user level)
+# or into .codex/config.toml in a trusted project.
+# Reference: https://developers.openai.com/codex/mcp
+
+# Playwright MCP: lets Codex control and inspect a browser.
+# Source: https://github.com/microsoft/playwright-mcp (README, "Codex" section)
+[mcp_servers.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest"]
+
+# GitHub's remote MCP server (Streamable HTTP).
+# Codex sends the value of the GITHUB_PAT_TOKEN environment variable as a bearer token.
+# Set that variable in your shell; don't put the token itself in this file.
+# Source: https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-codex.md
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+bearer_token_env_var = "GITHUB_PAT_TOKEN"
